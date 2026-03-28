@@ -1,0 +1,124 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPage.master.cs" Inherits="miniSite.Admin.MasterPage" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Admin Dashboard</title>
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa; /* Light background for the whole page */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        header {
+            background-color: #0d6efd; /* Bootstrap Primary Blue */
+            color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Sidebar Layout */
+        .admin-wrapper {
+            display: flex;
+            min-height: 90vh;
+        }
+
+        section {
+            width: 250px;
+            background-color: #1a237e; /* Dark Sidebar */
+            color: white;
+            padding-top: 20px;
+        }
+
+            section nav ul {
+                list-style: none;
+                padding: 0;
+            }
+
+                section nav ul li {
+                    padding: 0;
+                    border-bottom: 1px solid #343a40;
+                }
+
+                    section nav ul li a {
+                        display: block;
+                        padding: 15px 25px;
+                        color: #adb5bd;
+                        text-decoration: none;
+                        transition: all 0.3s;
+                    }
+
+                        section nav ul li a:hover {
+                            background-color: #0d6efd;
+                            color: white;
+                            padding-left: 35px;
+                        }
+
+        /* Main Content Area */
+        article {
+            flex: 1;
+            padding: 30px;
+            background-color: #f8f9fa;
+        }
+
+        footer {
+            background-color: #e9ecef;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header>
+            <h2 class="m-0">Admin Panel </h2>
+            <div class="user-info">
+                <span style="font-size: 0.9em; color: #e0e0e0;">Welcome, </span>
+                <asp:Label ID="lblAdmin" runat="server" Font-Bold="true" ForeColor="White"></asp:Label>
+            </div>
+        </header>
+
+        <div class="admin-wrapper">
+            <!-- Sidebar -->
+            <section>
+                <nav>
+                    <ul>
+                        <li><a href="/User/Default.aspx">📁 Go Back To Main Section</a></li>
+                        <li><a href="AddCategory.aspx">📁 Category</a></li>
+                        <li><a href="AddItem.aspx">📦 Item</a></li>
+                        <li><a href="AddQuantity.aspx">📉 Quantity</a></li>
+                        <li><a href="Order.aspx">🛒 Orders</a></li>
+                        
+                        <li><a href="Report.aspx">📊 Reports</a></li>
+                        <%-- Link to your Report page --%>
+                        <li><a href="ChangePassword.aspx">🔑 Change Password</a></li>
+                        
+                        <li>
+                            <asp:LinkButton ID="btnLogout" runat="server" OnClick="Button1_Click1"
+                                CssClass="logout-link" CausesValidation="false">
+        <i class="bi bi-box-arrow-right"></i> 🚪 LogOut
+    </asp:LinkButton>
+                        </li>
+                    </ul>
+                </nav>
+            </section>
+
+            <!-- Main Content -->
+            <article>
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </article>
+        </div>
+
+        <footer>
+            <p class="m-0">Copyright &copy; 2026 <b>Ok Orhan</b> Admin Portal. All rights reserved.</p>
+        </footer>
+    </form>
+</body>
+</html>
